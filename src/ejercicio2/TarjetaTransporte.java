@@ -4,12 +4,16 @@ import java.util.ArrayList;
 
 
 /**
- * TODO:
  * Pregunta escrita
  * En un comentario al inicio de TarjetaTransporte.java, responde en dos o tres líneas cada una:
  * 1. ¿Por qué esta clase no tiene setSaldo? ¿Qué problema concreto evitamos?
+ * 1. R/ Evitamos modificar el estado interno del objeto desde otros objetos, la clase es la que maneja el estado del saldo
  * 2. ¿Qué pasaría en la prueba de encapsulamiento del main si getViajes() devolviera la lista
  * original en lugar de una copia?
+ * 2. R/ Se modificaría el estado interno del objeto, ya que se estaría accediendo a la lista original y no a una copia, lo que permitiría modificarla desde fuera de la clase.
+ *
+ * Esto es lo que quiere decir encapsulamiento: proteger el estado interno del objeto de modificaciones externas si la lógia del negocio no lo permite.
+ * Es decir sólo exponer lo que es necesario para que otros objetos puedan interactuar con él.
  */
 
 public class TarjetaTransporte {
@@ -86,7 +90,7 @@ public class TarjetaTransporte {
 
         int costo = calcularTarifa(linea, minuto);
 
-        if (costo == TARIFA_TRANSBORDO && !emergenciaUsada) {
+        if (costo == TARIFA_TRANSBORDO && !this.isEmergenciaUsada()) {
             viajes.add(new Viaje(linea, minuto, costo, TipoViaje.TRANSBORDO));
             saldo -= costo;
             return true;
@@ -96,7 +100,7 @@ public class TarjetaTransporte {
             viajes.add(new Viaje(linea, minuto, costo, TipoViaje.NORMAL));
             saldo -= costo;
             return true;
-        } else if (!emergenciaUsada) {
+        } else if (!this.isEmergenciaUsada()) {
             viajes.add(new Viaje(linea, minuto, costo, TipoViaje.EMERGENCIA));
             emergenciaUsada = true;
             saldo -= costo;
