@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class Arena {
     private String nombreA;
     private String nombreB;
+    private ArrayList<Personaje> personajesCaidos;
     private ArrayList<Personaje> equipoA;
     private ArrayList<Personaje> equipoB;
 
@@ -59,29 +60,26 @@ public class Arena {
 
     private void turno(ArrayList<Personaje> atacantes, ArrayList<Personaje> defensores) {
 
-        Personaje primerDefensorVivo = primerVivo(defensores);
         for (int i = 0; i < defensores.size(); i++) {
 
             Personaje atacante = atacantes.get(i);
-            boolean proximoAtacanteEstaVivo = !atacantes.get((i + 1) % atacantes.size()).estaVivo();
-            if (!atacante.estaVivo() && proximoAtacanteEstaVivo)
+            if (!atacante.estaVivo())
             {
                 atacante = atacantes.get((i + 1) % atacantes.size());
             }
 
+            Personaje primerDefensorVivo = primerVivo(defensores);
+
             if (primerDefensorVivo != null)
             {
-                int danio = 0;
-                if (primerDefensorVivo.estaVivo())
-                {
-                    danio = atacante.atacar(primerDefensorVivo);
-                } else {
-                    System.out.println("   " + primerDefensorVivo.getNombre() + " ha caido");
-                    Personaje otroDefensorVivo = primerVivo(defensores);
-                    danio = atacante.atacar(otroDefensorVivo);
-                }
+                int danio = atacante.atacar(primerDefensorVivo);
 
                 System.out.printf("%s (%s) -> %s: %d de danio [%d/%d]%n", atacante.getNombre(), atacante.getTipo(), primerDefensorVivo.getNombre(), danio, primerDefensorVivo.getVida(), primerDefensorVivo.getVidaMaxima());
+
+                if (!primerDefensorVivo.estaVivo())
+                {
+                    System.out.println("   " + primerDefensorVivo.getNombre() + " ha caido");
+                }
             }
 
         }

@@ -50,8 +50,9 @@ public abstract class Personaje {
 
     public int recibirDanio(int puntos) {
         if (puntos > vida) {
+            int danio = vida;
             vida = 0;
-            return puntos;
+            return danio;
         }
         vida -= puntos;
 
