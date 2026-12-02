@@ -50,9 +50,8 @@ public abstract class Personaje {
 
     public int recibirDanio(int puntos) {
         if (puntos > vida) {
-            int danio = vida;
             vida = 0;
-            return danio;
+            return puntos;
         }
         vida -= puntos;
 
@@ -74,6 +73,6 @@ public abstract class Personaje {
 
     @Override
     public String toString() {
-        return getNombre() + " " + getTipo()+ " " + vida + "/" + vidaMaxima;
+        return getNombre() + " [" + getTipo()+ "] " + vida + "/" + vidaMaxima;
     }
 }

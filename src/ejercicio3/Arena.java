@@ -40,7 +40,7 @@ public class Arena {
     public String combatir(int maxRondas) {
 
         int ronda = 1;
-        while (ronda <= maxRondas) {
+        while (ronda <= maxRondas && hayVivos(equipoA) && hayVivos(equipoB)) {
             System.out.println("--- Ronda "+ronda+" ---");
             turno(equipoA,  equipoB);
             turno(equipoB,  equipoA);
@@ -63,14 +63,10 @@ public class Arena {
         for (int i = 0; i < defensores.size(); i++) {
 
             Personaje atacante = atacantes.get(i);
-            if (!atacante.estaVivo())
-            {
-                atacante = atacantes.get((i + 1) % atacantes.size());
-            }
 
             Personaje primerDefensorVivo = primerVivo(defensores);
 
-            if (primerDefensorVivo != null)
+            if (primerDefensorVivo != null && atacante.estaVivo())
             {
                 int danio = atacante.atacar(primerDefensorVivo);
 
